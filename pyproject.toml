@@ -7,7 +7,7 @@ license = "AGPL-3.0-or-later"
 authors = [
     { name = "Philipp Emanuel Weidmann", email = "pew@worldwidemann.com" }
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.12,<3.13"
 keywords = ["llm", "transformer", "abliteration"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -40,6 +40,7 @@ dependencies = [
     "tomli-w~=1.2",
     "torch",  # version deliberately unspecified
     "torchvision",  # version deliberately unspecified
+    "triton",
     "tqdm~=4.67",
     "transformers[kernels]~=5.6",
 ]
@@ -75,6 +76,11 @@ build-backend = "uv_build"
 
 [tool.uv]
 exclude-newer = "7 days"
+
+[tool.uv.sources]
+torch = { path = "/home/strider/opt/rocm-wheels/torch-2.8.0+rocm7.2.4.lw.git6bea3e0b-cp312-cp312-linux_x86_64.whl" }
+torchvision = { path = "/home/strider/opt/rocm-wheels/torchvision-0.23.0+rocm7.2.4.git824e8c87-cp312-cp312-linux_x86_64.whl" }
+triton = { path = "/home/strider/opt/rocm-wheels/triton-3.4.0+rocm7.2.4.git0cace8d2-cp312-cp312-linux_x86_64.whl" }
 
 [tool.uv.build-backend]
 module-name = "heretic"
